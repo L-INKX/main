@@ -2,26 +2,27 @@
 
 ## Product intent & audience
 
-- Project is a multi-page portfolio/site collection containing standalone HTML pages, including landing pages for distinct brands: `Focinho_Mimado.html` (pet-related brand, likely pet grooming/snacks), `Cardeal_Afiacoes.html` (knife/tool sharpening business), `Rosy_Cosmeticos.html` (cosmetics), and `biolink.html` (link-in-bio page).
-- Audience appears to be end consumers of these small businesses; user seems to manage/maintain these pages for clients.
+- Multi-page portfolio/site collection with standalone brand landing pages: `Focinho_Mimado.html` (pet brand), `Cardeal_Afiacoes.html` (knife/tool sharpening), `Rosy_Cosmeticos.html` (cosmetics), and `biolink.html`.
+- `biolink.html` confirmed as a link-in-bio page whose traffic largely arrives via social apps (Instagram, Threads, Facebook, TikTok). It includes WhatsApp contact and "Avalie no Google" (Google review) action buttons.
+- Audience: end consumers of these small businesses; user maintains these pages for clients.
 
 ## Brand personality & voice
 
-- Not yet inferred. Brands suggest a friendly, local/small-business tone per page (pet care, cosmetics, sharpening services).
+- Friendly, local/small-business tone per page; bio-link page uses a helpful, guiding voice ("open in your real browser") when social in-app browsers block links.
 
 ## Visual design & UX direction
 
-- Pages are self-contained single HTML files at project root, with shared images stored in `assets/` (e.g., `Focinho_Mimado.html` uses `assets/fm.webp`, `assets/fm_a.webp`, `assets/fm_b.webp`).
-- Naming convention: brand-name HTML files with underscores; brand-specific assets prefixed by brand initials (`fm_` for Focinho Mimado).
-- No shared framework/build system inferred so far; plain HTML with per-page assets.
+- Self-contained single HTML pages at project root; shared images in `assets/` with brand-initial prefixes (`fm_` for Focinho Mimado).
+- Bio-link page uses modals: an "escape-overlay" browser warning modal (with a browsers image) shown only when the page is opened inside Instagram/Threads/Facebook/TikTok in-app browsers; never shown for normal mobile/desktop browsers.
+- Pattern for blocked-link UX: intercept taps on WhatsApp/review buttons inside social in-app browsers (tap shows the warning modal instead of navigating), plus a delayed automatic prompt after 5 seconds on page.
 
 ## Decisions, constraints & rationale
 
-- Structure decision: each brand page is independent/self-contained at root rather than in folders — keep new brand pages consistent with this pattern.
-- WebP format used for images — prefer WebP for new assets.
+- Each brand page is independent/self-contained at root — keep new brand pages consistent with this pattern.
+- Prefer WebP for new images.
+- Browser-warning modal on bio-link intentionally delayed (5s) rather than immediate, and triggered immediately on WhatsApp/review taps, because those links fail inside social in-app browsers; rationale: avoid disrupting normal visitors and catch users exactly when they hit the broken-link problem.
 
 ## Open questions & assumptions
 
-- Assumed `Focinho_Mimado.html` is a pet-brand landing page — verify actual content.
-- Unknown whether pages share styling or are fully independent; check if any common design system emerges across pages.
-- Purpose of `biolink.html` (whose bio link? which platform?) unclear.
+- Whether brand pages share styling or are fully independent; check if a common design system emerges.
+- Which client/brand the bio-link page belongs to still unclear.

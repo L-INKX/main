@@ -851,7 +851,23 @@ body::before { content: ""; position: fixed; inset: 0; background-image: url("as
       const btnText = btn.querySelector("span");
       const hint = document.getElementById("escape-hint");
 
-      overlay.classList.add("active");
+      function showEscapeOverlay() {
+        overlay.classList.add("active");
+      }
+
+      // Aviso entra sozinho após 5s, ou na hora em que a pessoa tocar
+      // em um link que não funciona dentro do navegador in-app.
+      const ESCAPE_DELAY_MS = 5000;
+      const autoTimer = setTimeout(showEscapeOverlay, ESCAPE_DELAY_MS);
+
+      document.addEventListener("click", function (e) {
+        const blocked = e.target.closest(".btn-whatsapp, .btn-avaliar");
+        if (!blocked) return;
+        e.preventDefault();
+        e.stopPropagation();
+        clearTimeout(autoTimer);
+        showEscapeOverlay();
+      }, true);
 
       if (isInstagram || isThreads) {
         title.textContent = "Abrir no Navegador Real";
