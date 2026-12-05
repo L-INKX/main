@@ -162,13 +162,13 @@ body::before { content: ""; position: fixed; inset: 0; background-image: url("as
     .rosy-face-front, .rosy-face-back { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: flat; -webkit-transform-style: flat; transform: translateZ(0.01px); -webkit-transform: translateZ(0.01px); display: flex; align-items: center; justify-content: center; }
     .rosy-face-back { display: flex; transform: rotateY(180deg) translateZ(0.01px); -webkit-transform: rotateY(180deg) translateZ(0.01px); }
     .rosy-face-front { overflow: visible; }
-    /* Logo compacta para caber no espaço original do cartão */
+    /* Logo mobile: fm_a 107px (+30%) + fm_b 82px = 189px dentro dos 190px do cartão */
     .fm-logo-composite {
       position: relative;
       width: 100%;
-      max-width: 300px;
-      height: 164px;
-      max-height: calc(var(--rosy-flip-height, 190px) - 20px);
+      max-width: 420px;
+      height: var(--rosy-flip-height, 190px);
+      max-height: none;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -183,19 +183,16 @@ body::before { content: ""; position: fixed; inset: 0; background-image: url("as
     .fm-logo-mascot {
       position: static;
       display: block;
-      width: auto;
-      height: 50%;
-      max-height: 82px;
+      width: 100%;
       max-width: 100%;
       object-fit: contain;
       object-position: center;
       margin: 0;
       padding: 0;
       transform: none;
-      flex: 0 0 50%;
     }
-    /* Apenas fm_a fica 20% maior, sem alterar o espaço total reservado ao conjunto */
-    .fm-logo-wordmark { transform: scale(1.2); transform-origin: center center; }
+    .fm-logo-wordmark { height: 107px; max-height: none; flex: 0 0 107px; }
+    .fm-logo-mascot   { height: 82px;  max-height: none; flex: 0 0 82px;  }
     .rosy-face-front > img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
     .rosy-review-card { width: 100%; height: 100%; background: linear-gradient(160deg, #009b89 0%, #00b39e 100%); border-radius: 24px; padding: 12px 14px 11px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.07) inset; display: flex; flex-direction: column; gap: 6px; color: #FAEEDE; overflow: hidden; transform: scale(0.8); transform-origin: center center; animation: cardFloat 4.8s ease-in-out infinite; }
     .rosy-review-header { display: flex; align-items: center; gap: 8px; }
