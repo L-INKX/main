@@ -219,7 +219,7 @@ body::before { content: ""; position: fixed; inset: 0; background-image: url("as
 
   /* ===== ESCAPE OVERLAY (AZUL NEON IGUAL À IMAGEM) ===== */
   #escape-overlay {
-    display: none;
+    display: flex;
     position: fixed;
     inset: 0;
     z-index: 99999;
@@ -229,10 +229,27 @@ body::before { content: ""; position: fixed; inset: 0; background-image: url("as
     justify-content: center;
     align-items: center;
     padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
   }
 
   #escape-overlay.active {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  #escape-overlay.active #escape-card {
+    transform: translateY(0) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #escape-overlay,
+    #escape-card {
+      transition: none;
+    }
   }
 
   #escape-card {
@@ -243,6 +260,8 @@ body::before { content: ""; position: fixed; inset: 0; background-image: url("as
     background: #030816;
     color: #ffffff;
     text-align: center;
+    transform: translateY(26px) scale(0.95);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 
     /* Borda azul cyan neon com efeito glow */
     border: 2px solid #00bfff;
