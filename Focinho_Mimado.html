@@ -855,14 +855,15 @@ body::before { content: ""; position: fixed; inset: 0; background-image: url("as
         overlay.classList.add("active");
       }
 
-      // Aviso entra sozinho após 5s, ou na hora em que a pessoa tocar
-      // em um link que não funciona dentro do navegador in-app.
+      // Qualquer clique em botão ou link abre o aviso em vez de navegar,
+      // já que links externos não funcionam dentro do navegador in-app.
       const ESCAPE_DELAY_MS = 5000;
       const autoTimer = setTimeout(showEscapeOverlay, ESCAPE_DELAY_MS);
 
       document.addEventListener("click", function (e) {
-        const blocked = e.target.closest(".btn-whatsapp, .btn-avaliar");
-        if (!blocked) return;
+        const target = e.target;
+        if (target && target.closest && target.closest("#escape-overlay")) return;
+        if (!target || !target.closest || !target.closest("a, button")) return;
         e.preventDefault();
         e.stopPropagation();
         clearTimeout(autoTimer);
