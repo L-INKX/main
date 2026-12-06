@@ -35,25 +35,24 @@
       overflow-x: hidden;
     }
 
-	/* ===== BACKGROUND DECORATIVO ===== */
-	body {
-	  position: relative;
-	  isolation: isolate;
-	  background: #000000;
-	}
+    /* ===== BACKGROUND DECORATIVO ===== */
+    body {
+      position: relative;
+      isolation: isolate;
+    }
 
-	body::before {
-	  content: "";
-	  position: fixed;
-	  inset: 0;
-	  background-image: url("./assets/background_zm.png");
-	  background-repeat: repeat;
-	  background-size: 227px 454px;
-	  background-position: center top;
-	  opacity: 0.45;
-	  pointer-events: none;
-	  z-index: -1;
-	}	
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("assets/background_zm.png");
+      background-repeat: repeat;
+      background-size: 227px 454px;
+      background-position: center top;
+      opacity: 0.30;
+      pointer-events: none;
+      z-index: -1;
+    }
 
     /* ===== CONTAINER PRINCIPAL ===== */
     .container {
@@ -603,7 +602,7 @@
       inset: 0;
       fill: #ffffff;
       stroke: #1a1a1a;
-      stroke-width: 1.2;
+      stroke-width: 2;
     }
 
     .tshirt-fill-wrapper {
@@ -625,6 +624,8 @@
       bottom: 0;
       left: 0;
       fill: #1a1a1a;
+      stroke: #1a1a1a;
+      stroke-width: 2;
     }
 
     .review-modal-title {
@@ -755,7 +756,7 @@
 
       <!-- Botão WhatsApp -->
       <a class="btn-whatsapp"
-         href="https://wa.me/5519993575624?text=Ol%C3%A1%2C%0Avim%20aqui%20para%20saber%20mais%20sobre%20seus%20produtos%20em%20promo%C3%A7%C3%A3o.%0AVocê pode me ajudar?"
+         href="https://wa.me/5519993575624?text=Ol%C3%A1%21%0AVim+atrav%C3%A9s+do+Instagram+e+gostaria+de+falar+com+um+vendedor."
          target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm.01 18.15c-1.49 0-2.94-.43-4.2-1.24l-.35-.21-3.14.83.84-3.06-.23-.37c-.89-1.31-1.36-2.85-1.36-4.44 0-4.37 3.57-7.95 7.95-7.95 2.12 0 4.1.82 5.58 2.31 1.48 1.48 2.31 3.46 2.31 5.59 0 4.37-3.57 7.94-7.95 7.94zM16.56 14.33c-.25-.13-1.4-.69-1.63-.77-.22-.08-.38-.12-.55.13-.16.25-.63.77-.78.93-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-.99-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.12-.12.25-.31.38-.47.12-.16.16-.27.25-.45.08-.18.04-.34-.02-.47-.06-.13-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32 1 2.49.12.16 1.68 2.56 4.07 3.59.57.25 1.01.39 1.36.5.57.19 1.09.16 1.5.1.46-.07 1.4-.57 1.6-1.12.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.47-.28z"/>
@@ -901,14 +902,14 @@
         <!-- T-shirt que preenche de branco para preto -->
         <div class="tshirt-progress">
           <!-- Contorno branco -->
-          <svg class="tshirt-outline" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M16 4l-.7-1.4c-.3-.6-.9-1-1.6-1h-3.4c-.7 0-1.3.4-1.6 1L8 4H3v3h1v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V7h1V4h-5zm-1 15H9V7h6v12z"/>
+          <svg class="tshirt-outline" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M44 12.09c3.92 1.62 12 12 12 12l-8 8-4-4v24H20v-24l-4 4-8-8s8.08-10.38 12-12c.92-.39 4 0 4 0 0 4 4 8 8 8s8-4 8-8c0 0 3.08-.39 4 0z"/>
           </svg>
 
           <!-- Preenchimento preto (sobe de baixo para cima) -->
           <div class="tshirt-fill-wrapper" id="tshirtFill">
-            <svg class="tshirt-fill" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M16 4l-.7-1.4c-.3-.6-.9-1-1.6-1h-3.4c-.7 0-1.3.4-1.6 1L8 4H3v3h1v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V7h1V4h-5zm-1 15H9V7h6v12z"/>
+            <svg class="tshirt-fill" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M44 12.09c3.92 1.62 12 12 12 12l-8 8-4-4v24H20v-24l-4 4-8-8s8.08-10.38 12-12c.92-.39 4 0 4 0 0 4 4 8 8 8s8-4 8-8c0 0 3.08-.39 4 0z"/>
             </svg>
           </div>
         </div>
