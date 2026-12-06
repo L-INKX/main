@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>
+(function() {
+  const allowlist = []; // vazio = nada é preservado
+
+  const url = new URL(window.location.href);
+  const toKeep = new URLSearchParams();
+
+  allowlist.forEach(p => {
+    if (url.searchParams.has(p)) toKeep.set(p, url.searchParams.get(p));
+  });
+
+  const cleanSearch = toKeep.toString();
+  const clean = url.pathname + (cleanSearch ? '?' + cleanSearch : '') + url.hash;
+
+  if (clean !== url.pathname + url.search + url.hash) {
+    history.replaceState({}, document.title, clean);
+  }
+})();
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ZM Grifes - Moda Masculina</title>
+  <meta name="description" content="ZM Grifes - Moda Masculina. Confira nosso catálogo e novidades.">
+
+  <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ink X" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="ZM Grifes - Moda Masculina" />
+  <meta property="og:description" content="ZM Grifes - Moda Masculina. Confira nosso catálogo e novidades." />
+  <meta property="og:url" content="https://inkx.com.br/ZM_Grifes" />
+  <meta property="og:image" content="https://inkx.com.br/assets/ZMOG.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ZM Grifes - Moda Masculina" />
+
+  <style>
+    /* ===== RESET E BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #000000;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ===== BACKGROUND DECORATIVO ===== */
+    body {
+      position: relative;
+      isolation: isolate;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("assets/background_zm.png");
+      background-repeat: repeat;
+      background-size: 227px 454px;
+      background-position: center top;
+      opacity: 0.30;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ===== CONTAINER PRINCIPAL ===== */
+    .container {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0 28px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* ===== LOGO (topo) ===== */
+    .logo {
+      margin-top: 0;
+      margin-bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 70%;
+      padding: 0;
+    }
+
+    .logo img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.5));
+    }
+
+    /* ===== ÁREA DOS BOTÕES ===== */
+    .buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    /* ===== BOTÃO WHATSAPP (destaque) ===== */
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      width: 100%;
+      height: 64px;
+      border-radius: 999px;
+      background: #038A06;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow:
+        0 0 24px rgba(56, 224, 90, 0.4),
+        0 4px 16px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.97);
+    }
+
+    .btn-whatsapp svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+    }
+
+    /* ===== TÍTULO DE DESCRIÇÃO ===== */
+    .social-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #d4af37;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 8px 0 4px;
+      opacity: 0.95;
+    }
+
+    /* ===== GRID 2x2 DAS REDES + REVIEW ===== */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 58px;
+      border-radius: 18px;
+      color: #FAEEDE;
+      font-size: 15.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-social:active {
+      transform: scale(0.96);
+    }
+
+    .btn-social svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* ===== CORES + SOMBRA SUTIL ===== */
+    .btn-instagram {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      box-shadow:
+        0 0 22px rgba(230, 104, 60, 0.5),
+        0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-google-maps {
+      background: linear-gradient(135deg, #ffffff 0%, #f4efe3 100%);
+      color: #262626;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow:
+        0 0 16px rgba(212, 175, 55, 0.2),
+        0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-catalogo {
+      background: linear-gradient(135deg, #b8860b 0%, #e8c766 45%, #f6e6b0 55%, #b8860b 100%);
+      color: #1a1408;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        0 0 22px rgba(212, 175, 55, 0.55),
+        0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-catalogo svg {
+      fill: #1a1408;
+    }
+
+    .btn-avaliar {
+      background: linear-gradient(135deg, #ffffff 0%, #f4efe3 100%);
+      color: #262626;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow:
+        0 0 16px rgba(212, 175, 55, 0.2),
+        0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ===== REVIEW-AREA (direita) ===== */
+    .review-area {
+      grid-column: 2;
+      grid-row: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      padding-top: 4px;
+      width: 100%;
+    }
+
+    /* ===== ENCOMENDE-AREA (esquerda) ===== */
+    .encomende-area {
+      grid-column: 1;
+      grid-row: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding-top: 4px;
+      width: 100%;
+    }
+
+    .review-arrow {
+      width: 22px;
+      height: 24px;
+      fill: #d4af37;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+      animation: bounce 1.6s ease-in-out infinite;
+      align-self: center;
+    }
+
+    .review-labels {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      text-align: right;
+    }
+
+    .review-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+      line-height: 1.05;
+    }
+
+    .review-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+      opacity: 0.95;
+      line-height: 1.05;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      font-size: 22px;
+      line-height: 1;
+      color: #d4af37;
+      filter: drop-shadow(0 1px 3px rgba(212, 175, 55, 0.4));
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ===== RODAPÉ ===== */
+    .footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      cursor: pointer;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .footer-brand {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .footer-brand .inkx {
+      letter-spacing: -0.5px;
+    }
+
+    .footer-link {
+      display: block;
+      margin-top: 4px;
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.4;
+    }
+
+    /* ===== MODAL DE LOCALIZAÇÃO ===== */
+    .location-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(10, 10, 10, 0.72);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .location-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .location-modal-card {
+      width: min(100%, 370px);
+      padding: 27px 22px 22px;
+      border-radius: 28px;
+      background: rgba(255, 250, 247, 0.97);
+      color: #3a2528;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.45),
+        0 5px 24px rgba(255, 255, 255, 0.08);
+      transform: translateY(24px) scale(0.94);
+      opacity: 0;
+      transition:
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .location-modal.is-open .location-modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .location-modal-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #d4af37, #f6e6b0, #d4af37);
+    }
+
+    .location-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.15);
+      color: #7c5a20;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .location-modal-close:active {
+      transform: scale(0.9);
+    }
+
+    .location-modal-icon {
+      width: 58px;
+      height: 58px;
+      margin: 2px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #d4af37, #f6e6b0);
+      color: #1a1408;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+    }
+
+    .location-modal-icon svg {
+      width: 29px;
+      height: 29px;
+      fill: currentColor;
+    }
+
+    .location-modal-title {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 5px;
+    }
+
+    .location-modal-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #806a6d;
+      margin-bottom: 19px;
+    }
+
+    .location-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .location-option {
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: none;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .location-option:active {
+      transform: scale(0.97);
+    }
+
+    .location-option svg,
+    .location-option img {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Waze - azul oficial */
+    .location-option-waze {
+      background: #33CCFF;
+      color: #ffffff;
+      box-shadow:
+        0 0 22px rgba(51, 204, 255, 0.45),
+        0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .location-option-waze img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    /* Uber - preto */
+    .location-option-uber {
+      background: #000000;
+      color: #ffffff;
+      box-shadow:
+        0 0 18px rgba(0, 0, 0, 0.35),
+        0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .location-option-uber svg {
+      width: 72px;
+      height: 24px;
+    }
+
+    /* Google Maps */
+    .location-option-maps {
+      background: #FAEEDE;
+      color: #333333;
+      border: 1px solid #e0e0e0;
+      box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.22),
+        0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .location-option-maps svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ===== MODAL DE AVALIAÇÃO (DISCLAIMER) ===== */
+    .review-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(10, 10, 10, 0.72);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .review-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .review-modal-card {
+      width: min(100%, 340px);
+      padding: 28px 22px 24px;
+      border-radius: 28px;
+      background: rgba(255, 250, 247, 0.97);
+      color: #3a2528;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.45),
+        0 5px 24px rgba(255, 255, 255, 0.08);
+      transform: translateY(24px) scale(0.94);
+      opacity: 0;
+      transition:
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .review-modal.is-open .review-modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .review-modal-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #d4af37, #f6e6b0, #d4af37);
+    }
+
+    .review-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.15);
+      color: #7c5a20;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .review-modal-close:active {
+      transform: scale(0.9);
+    }
+
+    /* T-shirt que preenche de branco para preto */
+    .tshirt-progress {
+      width: 80px;
+      height: 80px;
+      margin: 10px auto 18px;
+      position: relative;
+    }
+
+    .tshirt-progress svg {
+      width: 80px;
+      height: 80px;
+      display: block;
+    }
+
+    .tshirt-outline {
+      position: absolute;
+      inset: 0;
+      fill: #ffffff;
+      stroke: #1a1a1a;
+      stroke-width: 2;
+    }
+
+    .tshirt-fill-wrapper {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      overflow: hidden;
+      transition: height 6s linear;
+    }
+
+    .tshirt-fill-wrapper.is-filling {
+      height: 100%;
+    }
+
+    .tshirt-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      fill: #1a1a1a;
+      stroke: #1a1a1a;
+      stroke-width: 2;
+    }
+
+    .review-modal-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #3a2528;
+      line-height: 1.4;
+      margin: 0 0 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .review-modal-stars {
+      font-size: 22px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+
+    .btn-ir-avaliacao {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #1a1408;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-ir-avaliacao:active {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .location-modal,
+      .location-modal-card,
+      .location-option,
+      .review-modal,
+      .review-modal-card,
+      .tshirt-fill-wrapper {
+        transition: none;
+      }
+    }
+
+    /* ===== ANIMAÇÕES PREMIUM - SOMENTE MOBILE ===== */
+    @media (max-width: 768px) {
+      /* Estado inicial (invisível + levemente deslocado) */
+      .logo,
+      .btn-whatsapp,
+      .social-title,
+      .btn-social,
+      .encomende-area,
+      .review-area {
+        opacity: 0;
+        transform: translateY(32px) scale(0.96);
+        will-change: transform, opacity;
+      }
+
+      /* Quando a animação de entrada é ativada */
+      .logo.animate-in,
+      .btn-whatsapp.animate-in,
+      .social-title.animate-in,
+      .btn-social.animate-in,
+      .encomende-area.animate-in,
+      .review-area.animate-in {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition:
+          opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Delays sequenciais */
+      .logo.animate-in            { transition-delay: 0.10s; }
+      .btn-whatsapp.animate-in    { transition-delay: 0.40s; }
+      .social-title.animate-in    { transition-delay: 0.60s; }
+
+      .btn-instagram.animate-in   { transition-delay: 0.80s; }
+      .btn-google-maps.animate-in { transition-delay: 0.95s; }
+      .btn-catalogo.animate-in    { transition-delay: 1.10s; }
+      .btn-avaliar.animate-in     { transition-delay: 1.25s; }
+
+      .encomende-area.animate-in  { transition-delay: 1.40s; }
+      .review-area.animate-in     { transition-delay: 1.55s; }
+
+      /* ===== LOGO FLUTUANTE CONTÍNUA ===== */
+      .logo.animate-in {
+        perspective: 900px;
+      }
+
+      .logo.animate-in img {
+        transform-origin: center center;
+        transform-style: preserve-3d;
+        will-change: transform;
+        animation: logoFloat 5.8s ease-in-out infinite;
+        animation-delay: 1.5s;
+      }
+    }
+
+    /* Movimento contínuo sutil da logo */
+    @keyframes logoFloat {
+      0% {
+        transform: rotateY(-5.5deg) translateY(0);
+      }
+      50% {
+        transform: rotateY(5.5deg) translateY(-5px);
+      }
+      100% {
+        transform: rotateY(-5.5deg) translateY(0);
+      }
+    }
+
+    @keyframes cardFloat {
+      0% { transform: scale(0.8) translateY(0); }
+      50% { transform: scale(0.8) translateY(-5px); }
+      100% { transform: scale(0.8) translateY(0); }
+    }
+
+    /* ===== Flip 3D (logo <-> avaliações do Google) ===== */
+    .rosy-flip-container { width: 100%; }
+    .rosy-face-back { display: none; }
+    @media (max-width: 768px) {
+      .logo { width: 100%; padding: 0; --rosy-flip-height: 190px; }
+      .rosy-flip-container { position: relative; width: 100%; max-width: 420px; height: var(--rosy-flip-height, 190px); perspective: 900px; -webkit-perspective: 900px; margin: 0 auto; }
+      .rosy-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.33, 0.0, 0.2, 1); will-change: transform; }
+      .rosy-face-front, .rosy-face-back { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: flat; -webkit-transform-style: flat; transform: translateZ(0.01px); -webkit-transform: translateZ(0.01px); display: flex; align-items: center; justify-content: center; }
+      .rosy-face-back { transform: rotateY(180deg) translateZ(0.01px); -webkit-transform: rotateY(180deg) translateZ(0.01px); }
+      .rosy-face-front { overflow: visible; }
+      .rosy-face-front > img { height: 100%; width: auto; max-width: 70%; object-fit: contain; }
+      .rosy-review-card { width: 100%; height: 190px; background: linear-gradient(160deg, #14100a 0%, #2a2110 100%); border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 24px; padding: 12px 14px 11px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(212, 175, 55, 0.25); display: flex; flex-direction: column; gap: 6px; color: #FAEEDE; overflow: hidden; transform: scale(0.8); transform-origin: center center; animation: cardFloat 4.8s ease-in-out infinite; }
+      .rosy-review-header { display: flex; align-items: center; gap: 8px; }
+      .rosy-review-card .rosy-review-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37; background: #FAEEDE; flex-shrink: 0; }
+      .rosy-review-name-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .rosy-review-name { font-size: 17px; font-weight: 700; color: #FAEEDE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .rosy-review-stars { font-size: 25px; letter-spacing: 2.5px; color: #d4af37; line-height: 1; }
+      .rosy-review-text { font-size: 15px; line-height: 1.35; color: #FAEEDE; opacity: 0.95; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+      .rosy-review-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 5px; border-top: 1px solid rgba(250, 238, 222, 0.2); }
+      .rosy-review-google { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: rgba(250, 238, 222, 0.85); letter-spacing: 0.2px; }
+      .rosy-review-google svg { width: 10px; height: 12px; }
+      .rosy-review-date { font-size: 11px; color: rgba(250, 238, 222, 0.65); white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rosy-flip-inner { transition: none !important; }
+      .rosy-review-card { animation: none !important; }
+      .logo.animate-in .rosy-face-front > img { animation: none !important; }
+    }
+
+    /* ===== ESCAPE OVERLAY (AZUL NEON IGUAL À IMAGEM) ===== */
+  #escape-overlay {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(3, 8, 22, 0.35);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+
+  #escape-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  #escape-overlay.active #escape-card {
+    transform: translateY(0) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #escape-overlay,
+    #escape-card {
+      transition: none;
+    }
+  }
+
+  #escape-card {
+    position: relative;
+    width: min(100%, 350px);
+    padding: 34px 22px 30px;
+    border-radius: 32px;
+    background: #030816;
+    color: #ffffff;
+    text-align: center;
+    transform: translateY(26px) scale(0.95);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Borda azul cyan neon com efeito glow */
+    border: 2px solid #00bfff;
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.45), 
+                inset 0 0 15px rgba(0, 191, 255, 0.2), 
+                0 20px 50px rgba(0, 0, 0, 0.8);
+  }
+
+  .escape-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font-size: 22px;
+    color: #a0c4e8;
+    cursor: pointer;
+    line-height: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .escape-close:active {
+    opacity: 0.6;
+  }
+
+   /* Faixa com as logos dos navegadores (substitui o antigo ícone de avião) */
+  .escape-top-icon {
+    width: 100%;
+    max-width: 210px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .escape-top-icon .escape-browsers-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 14px rgba(0, 136, 255, 0.35));
+  }
+
+  #escape-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 12px;
+    letter-spacing: -0.3px;
+  }
+
+  #escape-card p {
+    font-size: 14px;
+    color: #b3c5dd;
+    line-height: 1.45;
+    margin: 0 0 24px;
+    padding: 0 8px;
+  }
+
+  /* Botão principal azul retangular bem arredondado */
+  #escapeBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 52px;
+    border-radius: 26px;
+    background: #007bff;
+    color: #ffffff;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.5);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  #escapeBtn:active {
+    transform: scale(0.97);
+    background: #0069d9;
+  }
+
+  /* ÍCONE DO BOTÃO – MAIOR */
+  #escapeBtn svg {
+    width: 26px;         
+    height: 26px;         
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Dica do rodapé */
+  #escape-hint {
+    margin-top: 26px;
+    font-size: 13px;
+    color: #8da4c4;
+    line-height: 1.5;
+  }
+
+  #escape-hint strong {
+    color: #ffffff;
+  }
+
+  /* ===== INKX - Efeito de assinatura (footer, apenas mobile/touch) ===== */
+  #inkx-effect-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2147483647;
+    overflow: hidden;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #inkx-effect-overlay .inkx-effect-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--inkx-fade, 0.25s) ease;
+  }
+  /* tela_lcd.webp fica por baixo (atrás) de tela_vidro.webp na composição */
+  #inkx-effect-overlay .inkx-effect-glass { z-index: 2; }
+  #inkx-effect-overlay .inkx-effect-lcd { z-index: 1; }
+  #inkx-effect-overlay .inkx-effect-black {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    opacity: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    padding: 24px;
+    padding-top: 12vh;
+    transition: opacity var(--inkx-black-fade, 0.6s) ease;
+  }
+  #inkx-effect-overlay .inkx-effect-logo {
+    max-width: 55%;
+    max-height: 22vh;
+    height: auto;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 22px;
+  }
+  #inkx-effect-overlay .inkx-effect-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  #inkx-effect-overlay .inkx-effect-subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 320px;
+    line-height: 1.45;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #inkx-effect-overlay .inkx-effect-layer,
+    #inkx-effect-overlay .inkx-effect-black {
+      transition: none !important;
+    }
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ==================== LOGO ==================== -->
+    <div class="logo">
+      <div class="rosy-flip-container">
+        <div class="rosy-flip-inner" id="rosyFlipInner">
+          <div class="rosy-face-front">
+            <img src="assets/zm1.webp" alt="logo ZM Grifes" fetchpriority="high" decoding="async">
+          </div>
+          <div class="rosy-face-back">
+            <div class="rosy-review-card" id="rosyReviewCard"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BOTÕES ==================== -->
+    <div class="buttons">
+
+      <!-- Botão WhatsApp -->
+      <a class="btn-whatsapp"
+         href="https://wa.me/5519993575624?text=Ol%C3%A1%21%0AVim+atrav%C3%A9s+do+Instagram+e+gostaria+de+falar+com+um+vendedor."
+         target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm.01 18.15c-1.49 0-2.94-.43-4.2-1.24l-.35-.21-3.14.83.84-3.06-.23-.37c-.89-1.31-1.36-2.85-1.36-4.44 0-4.37 3.57-7.95 7.95-7.95 2.12 0 4.1.82 5.58 2.31 1.48 1.48 2.31 3.46 2.31 5.59 0 4.37-3.57 7.94-7.95 7.94zM16.56 14.33c-.25-.13-1.4-.69-1.63-.77-.22-.08-.38-.12-.55.13-.16.25-.63.77-.78.93-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-.99-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.12-.12.25-.31.38-.47.12-.16.16-.27.25-.45.08-.18.04-.34-.02-.47-.06-.13-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32 1 2.49.12.16 1.68 2.56 4.07 3.59.57.25 1.01.39 1.36.5.57.19 1.09.16 1.5.1.46-.07 1.4-.57 1.6-1.12.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.47-.28z"/>
+        </svg>
+        Atendimento WhatsApp
+      </a>
+
+      <!-- Título / Descrição -->
+      <p class="social-title">Moda Masculina</p>
+
+      <!-- Grid 2x2 -->
+      <div class="social-grid">
+
+        <!-- Instagram -->
+        <a class="btn-social btn-instagram"
+           href="https://www.instagram.com/zmgrifes_/"
+           target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          Instagram
+        </a>
+
+        <!-- Localização (abre modal) -->
+        <button class="btn-social btn-google-maps" id="locationButton" type="button" aria-haspopup="dialog" aria-controls="locationModal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Localização
+        </button>
+
+        <!-- Catálogo Tênis -->
+        <a class="btn-social btn-catalogo"
+           href="https://drive.google.com/drive/folders/1ZRBsaHEfZvHrPo34hpzjUtzqgr1Dn1ib"
+           target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 7h2v2H7V7zm4 0h6v2h-6V7zM7 11h2v2H7v-2zm4 0h6v2h-6v-2zm-4 4h2v2H7v-2zm4 0h6v2h-6v-2z"/>
+          </svg>
+          Catálogo Tênis
+        </a>
+
+        <!-- Avalie no Google (abre modal) -->
+        <a class="btn-social btn-avaliar"
+           href="https://g.page/r/CWq6SHiDG4jOEBM/review"
+           target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Avalie no Google
+        </a>
+
+        <!-- Área "Encomende o Seu !" (esquerda) -->
+        <div class="encomende-area">
+          <svg class="review-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4l8 8h-5v8h-6v-8H4z"/>
+          </svg>
+          <p class="review-text">Encomende o Seu !</p>
+        </div>
+
+        <!-- Área de avaliação (direita) - igual Duo Ice -->
+        <div class="review-area">
+          <svg class="review-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4l8 8h-5v8h-6v-8H4z"/>
+          </svg>
+          <div class="review-labels">
+            <p class="review-title">Nos conhece?</p>
+            <p class="review-text">Avalie-nos com</p>
+          </div>
+          <div class="review-stars" aria-label="5 estrelas">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ==================== MODAL DE LOCALIZAÇÃO ==================== -->
+    <div class="location-modal" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle" aria-hidden="true">
+      <div class="location-modal-card" role="document">
+        <button class="location-modal-close" id="locationModalClose" type="button" aria-label="Fechar">×</button>
+
+        <div class="location-modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C7.59 2 4 5.59 4 10c0 5.55 7.09 11.34 7.39 11.58a.94.94 0 0 0 1.22 0C12.91 21.34 20 15.55 20 10c0-4.41-3.59-8-8-8zm0 11.1a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2z"/>
+          </svg>
+        </div>
+
+        <h2 class="location-modal-title" id="locationModalTitle">Como você quer chegar?</h2>
+        <p class="location-modal-subtitle">Escolha seu aplicativo de navegação</p>
+
+        <div class="location-options">
+
+          <!-- Waze -->
+          <a class="location-option location-option-waze"
+             href="https://waze.com/ul?ll=-22.8819924,-47.1691223&navigate=yes"
+             target="_blank" rel="noopener noreferrer">
+            <img src="assets/waze.png" alt="Waze">
+            Waze
+          </a>
+
+          <!-- Uber -->
+          <a class="location-option location-option-uber"
+             href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=-22.8819924&dropoff[longitude]=-47.1691223&dropoff[nickname]=Moda%20masculina%20ZM%20Grifes"
+             target="_blank" rel="noopener noreferrer">
+            <svg width="72" height="24" viewBox="0 0 72 24" aria-hidden="true">
+              <text x="36" y="17.5" text-anchor="middle"
+                    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+                    font-size="18" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF">Uber</text>
+            </svg>
+          </a>
+
+          <!-- Google Maps -->
+          <a class="location-option location-option-maps"
+             href="https://maps.app.goo.gl/LHmJ742jzwMdxuXH7"
+             target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Google Maps
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== MODAL DE AVALIAÇÃO (DISCLAIMER) ==================== -->
+    <div class="review-modal" id="reviewModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="review-modal-card" role="document">
+        <button class="review-modal-close" id="reviewModalClose" type="button" aria-label="Fechar">×</button>
+
+        <!-- T-shirt que preenche de branco para preto -->
+        <div class="tshirt-progress">
+          <!-- Contorno branco -->
+          <svg class="tshirt-outline" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M44 12.09c3.92 1.62 12 12 12 12l-8 8-4-4v24H20v-24l-4 4-8-8s8.08-10.38 12-12c.92-.39 4 0 4 0 0 4 4 8 8 8s8-4 8-8c0 0 3.08-.39 4 0z"/>
+          </svg>
+
+          <!-- Preenchimento preto (sobe de baixo para cima) -->
+          <div class="tshirt-fill-wrapper" id="tshirtFill">
+            <svg class="tshirt-fill" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M44 12.09c3.92 1.62 12 12 12 12l-8 8-4-4v24H20v-24l-4 4-8-8s8.08-10.38 12-12c.92-.39 4 0 4 0 0 4 4 8 8 8s8-4 8-8c0 0 3.08-.39 4 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="review-modal-title">
+          Ajude-nos a continuar fazendo o nosso melhor.<br>
+          Avalie com responsabilidade e, se gostou, nos presenteie com 5 estrelas!
+        </h2>
+
+        <div class="review-modal-stars">⭐⭐⭐⭐⭐</div>
+
+        <button class="btn-ir-avaliacao" id="btnIrAvaliacao" type="button">
+          Ir para avaliação
+        </button>
+      </div>
+    </div>
+
+
+    <a class="footer" href="https://inkx.com.br/parcerias" target="_blank" rel="noopener noreferrer">
+      <div class="footer-brand"><span class="inkx">INKX</span> | parcerias</div>
+      <div class="footer-link">criado e mantido por inkx.com.br • 2026 • todos os direitos reservados</div>
+    </a>
+
+  </div>
+
+<!-- ==================== ESCAPE IN-APP BROWSER ==================== -->
+  <div id="escape-overlay">
+    <div id="escape-card">
+      <span class="escape-close" onclick="document.getElementById('escape-overlay').classList.remove('active')">✕</span>
+      
+      <!-- Ícone de Avião no Topo -->
+      <div class="escape-top-icon">
+        <img src="https://inkx.me/assets/browsers.webp" alt="Navegadores recomendados" class="escape-browsers-img">
+      </div>
+
+      <h2 id="escape-title">Abrir no Navegador Real</h2>
+      <p id="escape-subtitle">Você está no Instagram. Toque no botão para abrir no navegador real.</p>
+      
+      <!-- Botão com ícone de link externo -->
+      <button id="escapeBtn">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        <span>Abrir no Navegador Real</span>
+      </button>
+
+      <div id="escape-hint">
+        Ainda está aqui? O Navegador do Instagram<br>limita a experiência da página!<br>
+        Toque nos (três pontinhos) <strong>...</strong><br>
+        e escolha <strong>Abrir no navegador</strong>
+      </div>
+    </div>
+  </div>
+
+    <script>
+    // Animações premium - somente em dispositivos móveis
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const elements = [
+            '.logo',
+            '.btn-whatsapp',
+            '.social-title',
+            '.btn-instagram',
+            '.btn-google-maps',
+            '.btn-catalogo',
+            '.btn-avaliar',
+            '.encomende-area',
+            '.review-area'
+          ];
+
+          elements.forEach(selector => {
+            const el = document.querySelector(selector);
+            if (el) el.classList.add('animate-in');
+          });
+        }, 80);
+      });
+    }
+
+
+    // Modal de localização
+    (() => {
+      const modal = document.getElementById('locationModal');
+      const openButton = document.getElementById('locationButton');
+      const closeButton = document.getElementById('locationModalClose');
+      if (!modal || !openButton || !closeButton) return;
+
+      let lastFocusedElement = null;
+
+      function openLocationModal() {
+        lastFocusedElement = document.activeElement;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => closeButton.focus(), 80);
+      }
+
+      function closeLocationModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedElement) lastFocusedElement.focus();
+      }
+
+      openButton.addEventListener('click', openLocationModal);
+      closeButton.addEventListener('click', closeLocationModal);
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeLocationModal();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeLocationModal();
+        }
+      });
+    })();
+
+
+    // ===== Modal de Avaliação (Disclaimer) =====
+    (() => {
+      const GOOGLE_REVIEW_URL = 'https://g.page/r/CWq6SHiDG4jOEBM/review';
+      const DURATION = 6000; // 6 segundos
+
+      const modal = document.getElementById('reviewModal');
+      const closeBtn = document.getElementById('reviewModalClose');
+      const goBtn = document.getElementById('btnIrAvaliacao');
+      const tshirtFill = document.getElementById('tshirtFill');
+      const avaliarBtn = document.querySelector('.btn-avaliar');
+
+      if (!modal || !avaliarBtn) return;
+
+      let timer = null;
+      let hasRedirected = false;
+
+      function openReviewModal(e) {
+        e.preventDefault();
+        hasRedirected = false;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // Reinicia a t-shirt
+        tshirtFill.classList.remove('is-filling');
+        void tshirtFill.offsetWidth; // força reflow
+        tshirtFill.classList.add('is-filling');
+
+        // Timer de 6 segundos
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          goToReview();
+        }, DURATION);
+      }
+
+      function closeReviewModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        clearTimeout(timer);
+        tshirtFill.classList.remove('is-filling');
+      }
+
+      function goToReview() {
+        if (hasRedirected) return;
+        hasRedirected = true;
+        closeReviewModal();
+        window.location.href = GOOGLE_REVIEW_URL;
+      }
+
+      // Abre o modal ao clicar no botão "Avalie no Google"
+      avaliarBtn.addEventListener('click', openReviewModal);
+
+      // Botão "Ir para avaliação"
+      goBtn.addEventListener('click', goToReview);
+
+      // Fechar pelo X (apenas fecha, sem ir para avaliação)
+      closeBtn.addEventListener('click', closeReviewModal);
+
+      // Clicar fora da modal → vai para a avaliação
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          goToReview();
+        }
+      });
+
+      // ESC fecha a modal (sem ir para avaliação)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeReviewModal();
+        }
+      });
+    })();
+
+
+    // Feedback de toque nos botões
+    document.querySelectorAll('a[class*="btn"], button[class*="btn"]').forEach(btn => {
+      btn.addEventListener('touchstart', () => {
+        btn.style.opacity = '0.9';
+      }, { passive: true });
+      btn.addEventListener('touchend', () => {
+        btn.style.opacity = '1';
+      }, { passive: true });
+    });
+
+    // ===== FLIP: LOGO <-> AVALIAÇÕES DO GOOGLE =====
+    (() => {
+      const LOGO_DURATION = 6000;
+      const REVIEW_DURATION = 5000;
+      const FLIP_DURATION = 850;
+      const avaliacoesRosy = [
+{
+  nome: `Nágila Viegas`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocKPQ2Sv3cJGyS0UnhP6AIOa5bnXZ2yoZLSrbvkIMTcNPyqueA=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `A equipe é super atenciosa e amorosa, não deixam a desejar em nada. Atendimento veterinário maravilhoso, o Thor passou por cirurgia e castração na clínica, foi muito bem cuidado. …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Daiane Vitorino Lellis`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjXe3gwNNrM8q8s_Hxz4GCsymsH6wCZcIac6dN4-Q0Sigs2UIJnL=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `Conheci a focinho mimado por indicação de um amigo, e depois disso nunca mais fui em outra. Atendimento excelente, cuidam muito bem, preço justo, e tem taxpet que ajuda …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Naara Araújo`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjUxCOsCaUHu6tk4wl8jC7z6VUkiPHJF4kyB11GEspxEPZjXyWccKg=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `A melhor clínica veterinária que encontrei e que confio de verdade pra cuidar da minha bb. Talita e as meninas cuida dela desde filhote e eu vejo o carinho que elas tem por ela e por todos os animalzinhos que passa pela clínica. Super indico e confio ❤️❤️❤️🐶🐱 …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Priscila Zahr`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjWCBroUDmVJOhnRcHz4GHTp7AcE0hi2IAPyZRlt_QtlLnsbE2gqbQ=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Tratamento muito bem os amorzinhos aqui de casa eles amam as meninas ! Bruce ama tomar banho com a tia dele e as gatas adoram a Vet !`,
+  data: `há 2 anos`
+},
+{
+  nome: `Jaqueline Cristine`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjVIqrpg0CaZnmXppeT-9Y3B2RqvzavgVU9RRxKG-fSqy1xET-m_Xg=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `Atendimento impecável, meu Doguinho ama ir, até quando não precisa. O taxipet ajuda muito e ele sempre volta bem arrumadinho e cheiroso. Muito caprichosas e amorosas. É o único lugar que levo e sempre recomendo.`,
+  data: `há 2 anos`
+},
+{
+  nome: `Edna Oliveira dos Santos`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjVIpcLYARkeePPI9ZGtClLKfjmLgqchxsVA28BKnRDBC7aTRDCL=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `Trata sempre as meninas com carinho. Sempre muito bom e são super atenciosas conosco tbm.`,
+  data: `há 2 anos`
+},
+{
+  nome: `Ricardo Campos`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocL2tF-5XoqkXl_yzkeGMA21sEZGM3Y0x9id_bMe0DHIacGlUg=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `Levei minha cachorrinha foi feito exames super bem tratada, só não gostei que não tem pelo menos 1 retorno da consulta, foi medicada e não resolveu o problema gastei quase 700 reais`,
+  data: `há um ano`
+},
+{
+  nome: `Leticia Sanches`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocKtT11rhewlbIiNDYT8yNzJwZtOR5Qv1UWIC-EioeGqjSCHdQ=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Atendimento top, as meninas são super atenciosas, sem contar que meus dogs adoram elas.`,
+  data: `há 2 anos`
+},
+{
+  nome: `Imports Jose`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjX-ew_FxeDOYa9-bGy7wOFLJmqzUv5yFpYGMCtbtwcpf3InKmsYNw=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Super recomendo, ótimos profissionais sem contar com o carinho com meu pet!`,
+  data: `há 2 anos`
+},
+{
+  nome: `Jennifer Araujo Maquiagem`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjXZ8lLD8TBsyHYVqTTZsdIuGSbV0PYbdRxbYRtl_lCS80tqwLpITg=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Super indico! As meninas são uns amores, educadas, pacientes, amam o que fazem. A Dra. Talitha super atenciosa, explica tudo direitinho, sempre com muito amor e cuidado com nossos “filhos” de pelos hehehe. Isso é super importante e trás muita confiança.`,
+  data: `há 2 anos`
+},
+{
+  nome: `Viviane Gotardo`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocKb1rSVKyPu8yJJM2VE5C_Orx_clfpi2ENvpbfHlMQ3lidO1g=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `A Clínica Focinho Mimado é o melhor lugar, para levar nossos filhos caninos. A Dr. Thalita é extremamente profissional, cuidadosa, dedicada, atenciosa e humana. A clínica também tem o Banho & Tosa, gerido pela Taline, carinhosa e …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Karine Ferreira`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocJ4YJ1ClXieyd0Mr0wv1zG0QmmlHd_q2P-qU0EzH7BOPrQ0Ag=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Tenho dois bebês que frequentam a clínica veterinária, e o atendimento das meninas é excelente, desde os cuidados médicos até o banho e tosa. Parabéns a equipe pelo atendimento, continuem sempre assim! 💖✨ …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Claudia Claudia`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocKKjgcZMtpKuskJ5XZJ1duvBgTa7tKRfsQ-_oE_yBY2r8oWOA=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Tratamento mega maravilhoso, são carinhosas, atenciosas, amorosas com a nossa pequena Bella. Todas as palavras que eu citar aqui serão poucas, pois não tem palavras por essas meninas magníficas e abençoadas por Deus. Continuem sendo sempre assim meninas 🥰🥰. Adoroooooooo. Parabéns pelo dom que Deus deu pra vcs 😻 …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Ari`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjVFXI61q7gO2uo7jwWU5BVIDwFV9Nl-xtMwGTqMA5KBVNtn1TCB=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `Fui levar minha cachorra lá por ter visto as boas avaliações daqui e realmente são verdadeiras . Atendimento nota 1000 , tanto a atendente quando a veterinária são de extrema …`,
+  data: `há 4 anos`
+},
+{
+  nome: `leticia santos`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjV6ROC-jBMKvd85eNcW2Qa3YROFfBkizKr8teSgOAQdpP5pUjnhag=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Confio de olhos fechados na Dra Talitha , tenho 3 pitbulls ela cuida muito bem deles , já fiz tratamento e cirurgias na minha mais velha, sempre atenciosa e cuidadosa antes e depois do procedimento 😍 …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Lucas Oliveira`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocLRCbFqxt_uH0gxBgZmxfUpU9NP-KXjMdMomaH4R_xSBm0TzQ=w100-h100-p-rp-mo-br100`,
+  estrelas: 3,
+  texto: `Já levei meu pet pro banho, cortaram a unha dele quase na carne e o bichinho voltou meio úmido... é bem mais ou menos. Não recomendo.`,
+  data: `há 2 anos`
+},
+{
+  nome: `Ana Julietti`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjXuxmpyfLLkby-rnqJOWowVYHoNb9ra7fTULC02ymXAvRw9tcZ8=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `Gosto muito do atendimento. As meninas super carinhosas com os pets . A gamora adora toma banho aí . Qnd vem buscar ela fica toda feliz .`,
+  data: `há 2 anos`
+},
+{
+  nome: `André Pregnolato Farhate`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjUW97r653K0g2Y4-dxXNowX5iAm7Nd9jU3k7y1RQLaMIx0UQGRM=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `Melhor clínica veterinária que já fui... Dra. Talita, muito atenciosa e profissional. Indico de olhos fechados`,
+  data: `há 2 anos`
+},
+{
+  nome: `Thais Caroline`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjVfGtQWdocChdxM7cHJPu9npohj3cHSu1jTZntYwnJVy3xvmgrI=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Minha cachorra tomou todas as vacinas com elas, super atenciosas e tratam nossos Pets com muito amor`,
+  data: `há 2 anos`
+},
+{
+  nome: `Eliane Cristina Tragino`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjXG-4dWP2kFoaLfIAYyJ2eW3I_b7lxpV0NAG3YRXEls8yp7YgsPBQ=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `O valor é forma de pagamento mais justo que encontrei até hoje! Ótimo atendimento desde recepção até veterinária! Recomendo muito! …`,
+  data: `há 3 anos`
+},
+{
+  nome: `Katia Gomes`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocK8juxKx7m_aUXYGPybPv-jU3XllFWTRtKg6o4i9FTrgey4zQ=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Super recomendo, atendimento ótimo, trataram meus filhos de patas muito bem, foram muito carinhosas com eles, atendimento nota 1000.`,
+  data: `há 2 anos`
+},
+{
+  nome: `Jane Malta`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjV7E25gIb3jkMnKyDwxJy9HqF4_9ihgzLtg0ocDaXfvaOvBlH4=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Excelente atendimento, e todo o cuidado que as meninas tem com os doguinhos! Melhor clínica veterinária de Hortolândia 😍 …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Wagner Garrido`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocIyqrD1F-3BTA-ZPToOmjDoVUldJ95VmjIXlXdSMjqJS7xymw=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Atendimento nota10,a melhor tosa e banho 🚿🐶🧼 de Hortolândia ! Meninas sempre antecioas e amorosa com o pet ❣️ …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Luciano Barion`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjXec08Zon00N-ecrXMZe_0BDOnlCv5wnJxca0xLC4dRJbAmjOD6CA=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `amei cuidaram muito bem dos meus filhotes tanto no banho e tosa com na parte de veterinária`,
+  data: `há 2 anos`
+},
+{
+  nome: `Daniele Santos`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjVCbhMtXqs037rNC2HkaCiTXihJ78QHSaRAAYTvA2RZdhI3_hW_bg=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Excelente atendimento,super atenciosas minha pequena ama o dia do banho🩷 …`,
+  data: `há 2 anos`
+},
+{
+  nome: `Tayla Nunes`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocLHIJC8w-EWo5EPlxvymd_umyaevrg00ugAMQsfj65d9bCWFq3A=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `As meninas são maravilhosas, sempre cuidadosas e amorosas com os nossos nenens! Super indico ❤️`,
+  data: `há 2 anos`
+},
+{
+  nome: `Clínica Lins ESTETICA`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjXUmN5-iRbcJX1O4WMcesSh84-mziwTrls0tgWK4SrHPFB1H8m4=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Profissionais de alta qualidade, que tratam nossos pets com amor e carinho , confio completamente e recomendo !`,
+  data: `há 2 anos`
+},
+{
+  nome: `Danielle Coutinho`,
+  foto: `https://lh3.googleusercontent.com/a/ACg8ocJv8hTLS0nL40vvvDn4iPDVm27INkic4yA1EE2PZFllj-LlUw=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Faz tempo que sou cliente , trabalho impecável o João meu filho pet também gosta tenho certeza ❤️`,
+  data: `há 2 anos`
+},
+{
+  nome: `Rodrigo Palma`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjUL5XeG58WeJpC-KS0RkvKl1G3rcRDJjMwR0nMMiXgblGrT-vAsSQ=w100-h100-p-rp-mo-ba12-br100`,
+  estrelas: 5,
+  texto: `Ótimo atendimento profissional qualificado e bem educado muito bom recomendo. Ótimo lugar pra levar seu pet`,
+  data: `há 5 anos`
+},
+{
+  nome: `Dayane Disselli`,
+  foto: `https://lh3.googleusercontent.com/a-/ALV-UjUi5SvEFF21uxk4lcVQp2bX9Wu52SiODuxWMSFecSNva7AD1ovp=w100-h100-p-rp-mo-br100`,
+  estrelas: 5,
+  texto: `Melhor clinica/ banho e tosa de Hortolândia. Atendimento excelente e qualidade!`,
+  data: `há 2 anos`
+}
+
+      ];
+      if (!window.matchMedia('(max-width: 768px)').matches) return;
+      const inner = document.getElementById('rosyFlipInner');
+      const card = document.getElementById('rosyReviewCard');
+      if (!inner || !card || avaliacoesRosy.length === 0) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+      avaliacoesRosy.forEach(item => { const img = new Image(); img.src = item.foto; });
+      const googleIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
+      function renderReviewCard(item) {
+        const estrelas = '★'.repeat(item.estrelas) + '☆'.repeat(Math.max(0, 5 - item.estrelas));
+        card.innerHTML =
+          '<div class="rosy-review-header">' +
+            '<img class="rosy-review-avatar" src="' + item.foto + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+            '<div class="rosy-review-name-wrap">' +
+              '<span class="rosy-review-name">' + item.nome + '</span>' +
+              '<span class="rosy-review-stars">' + estrelas + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="rosy-review-text">' + item.texto + '</p>' +
+          '<div class="rosy-review-footer">' +
+            '<span class="rosy-review-google">' + googleIcon + ' Google</span>' +
+            (item.data ? '<span class="rosy-review-date">' + item.data + '</span>' : '') +
+          '</div>';
+      }
+      let index = 0;
+      let cycleTimer = null;
+      let paused = false;
+      let showingLogo = true;
+      let rotation = 0;
+      function scheduleNext(delay, fn) {
+        clearTimeout(cycleTimer);
+        cycleTimer = setTimeout(() => { if (!paused) fn(); else scheduleNext(300, fn); }, delay);
+      }
+      function flipToReview() {
+        index = (index + 1) % avaliacoesRosy.length;
+        renderReviewCard(avaliacoesRosy[index]);
+        rotation += 180;
+        inner.style.transform = 'rotateY(' + rotation + 'deg)';
+        showingLogo = false;
+        scheduleNext(FLIP_DURATION + REVIEW_DURATION, flipToLogo);
+      }
+      function flipToLogo() {
+        rotation += 180;
+        inner.style.transform = 'rotateY(' + rotation + 'deg)';
+        showingLogo = true;
+        scheduleNext(FLIP_DURATION + LOGO_DURATION, flipToReview);
+      }
+      document.addEventListener('visibilitychange', () => { paused = document.hidden; });
+      renderReviewCard(avaliacoesRosy[index]);
+      scheduleNext(LOGO_DURATION, flipToReview);
+    })();
+
+    // ===== ESCAPE IN-APP BROWSER (AGRESSIVO) =====
+    (function () {
+      const ua = (navigator.userAgent || navigator.vendor || window.opera || "").toLowerCase();
+      const currentUrl = window.location.href;
+      const encodedUrl = encodeURIComponent(currentUrl);
+
+      const isInstagram = ua.includes("instagram");
+      const isThreads   = ua.includes("barcelona");
+      const isFacebook  = ua.includes("fban") || ua.includes("fbav") || ua.includes("fb_iab") || ua.includes("fbios");
+      const isTikTok    = ua.includes("tiktok") || ua.includes("musical_ly") || ua.includes("bytedancewebview") || ua.includes("trill_");
+      const isAndroid   = ua.includes("android");
+      const isIOS       = /iphone|ipad|ipod/.test(ua);
+
+      const isInApp = isInstagram || isThreads || isFacebook || isTikTok;
+
+      if (!isInApp) return;
+
+      const overlay = document.getElementById("escape-overlay");
+      const title = document.getElementById("escape-title");
+      const subtitle = document.getElementById("escape-subtitle");
+      const btn = document.getElementById("escapeBtn");
+      const btnText = btn.querySelector("span");
+      const hint = document.getElementById("escape-hint");
+
+      function showEscapeOverlay() {
+        overlay.classList.add("active");
+      }
+
+      // Qualquer clique em botão ou link abre o aviso em vez de navegar,
+      // já que links externos não funcionam dentro do navegador in-app.
+      const ESCAPE_DELAY_MS = 5000;
+      const autoTimer = setTimeout(showEscapeOverlay, ESCAPE_DELAY_MS);
+
+      document.addEventListener("click", function (e) {
+        const target = e.target;
+        if (target && target.closest && target.closest("#escape-overlay")) return;
+        if (!target || !target.closest || !target.closest("a, button")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        clearTimeout(autoTimer);
+        showEscapeOverlay();
+      }, true);
+
+      if (isInstagram || isThreads) {
+        title.textContent = "Abrir no Navegador Real";
+        subtitle.textContent = "Você está no Instagram. Toque no botão para abrir no navegador real.";
+        if (btnText) btnText.textContent = "Abrir no Navegador Real";
+      } else if (isTikTok) {
+        title.textContent = "Sair do TikTok";
+        subtitle.textContent = "Você está no navegador do TikTok. Toque para abrir no navegador do celular.";
+        if (btnText) btnText.textContent = "Abrir no navegador";
+      } else if (isFacebook) {
+        title.textContent = "Abrir no navegador";
+        subtitle.textContent = "Você está no Facebook. Toque para continuar no navegador real.";
+        if (btnText) btnText.textContent = "Abrir no navegador";
+      }
+
+      function aggressiveEscape() {
+        if ((isInstagram || isThreads) && isIOS) {
+          window.location.href = `instagram://extbrowser/?url=${encodedUrl}`;
+        }
+
+        if (isAndroid) {
+          const intent = `intent://${currentUrl.replace(/^https?:\/\//, "")}#Intent;scheme=https;S.browser_fallback_url=${encodedUrl};end`;
+          window.location.href = intent;
+        }
+
+        if (isIOS) {
+          setTimeout(() => {
+            window.location.href = `x-safari-https://${currentUrl.replace(/^https?:\/\//, "")}`;
+          }, 280);
+        }
+
+        setTimeout(() => {
+          window.open(currentUrl, "_blank");
+        }, 550);
+
+        setTimeout(() => {
+          hint.innerHTML = `
+            Ainda está aqui?<br><br>
+            Toque nos <strong>(três pontinhos)</strong><br>
+            e escolha <strong>Abrir no navegador</strong>
+          `;
+          hint.style.color = "#ffffff";
+        }, 1300);
+      }
+
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        aggressiveEscape();
+      });
+    })();
+
+    // ===== INKX - EFEITO DE ASSINATURA (FOOTER, APENAS MOBILE/TOUCH) =====
+    (function () {
+      // ---- Constantes ajustáveis ----
+      var INKX_DELAY_TELA_LCD = 220;             // atraso (ms) entre tela_vidro.webp e tela_lcd.webp (faixa recomendada: 80-150ms)
+      var INKX_DURACAO_TELAS_QUEBRADAS = 2500;    // tempo (ms) que as duas telas ficam visíveis juntas antes do fade para preto
+      var INKX_OPACIDADE_VIDRO = 0.9;            // opacidade da camada tela_vidro.webp (0 a 1)
+      var INKX_OPACIDADE_LCD = 0.8;              // opacidade da camada tela_lcd.webp (0 a 1)
+      var INKX_DURACAO_FADE_ENTRADA = 50;        // duração (ms) do fade-in de cada imagem ao aparecer
+      var INKX_DURACAO_FADE_PRETO = 800;          // duração (ms) da transição para a tela preta
+      var INKX_DURACAO_MENSAGEM = 4000;           // tempo (ms) que a logo + mensagem final ficam visíveis antes do redirecionamento
+      var INKX_STORAGE_KEY = 'inkx_signature_effect_done_v1'; // chave do localStorage (altere o sufixo "_v1" para resetar o efeito durante testes)
+
+      var footerLink = document.querySelector('a.footer');
+      if (!footerLink) return;
+
+      // Executar exclusivamente em dispositivos móveis/touch. No desktop, nada é alterado.
+      var isTouchDevice = !!(window.matchMedia && (
+        window.matchMedia('(pointer: coarse)').matches ||
+        ('ontouchstart' in window && window.matchMedia('(hover: none)').matches)
+      ));
+      if (!isTouchDevice) return;
+
+      // 1. Captura e preserva o href original do footer para o redirecionamento final.
+      var originalHref = footerLink.getAttribute('href');
+      if (!originalHref) return;
+
+      var isRunning = false;
+
+      function effectAlreadyPlayed() {
+        return false; 
+		try { return localStorage.getItem(INKX_STORAGE_KEY) === '1'; }
+        catch (err) { return false; }
+      }
+
+      function markEffectAsPlayed() {
+        try { localStorage.setItem(INKX_STORAGE_KEY, '1'); } catch (err) {}
+      }
+
+      function prefersReducedMotion() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
+
+      function lockScroll() {
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      }
+
+      function unlockScroll() {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      }
+
+           function removeOverlay(overlay) {
+        if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        unlockScroll();
+      }
+
+      // Remove o overlay caso a página seja restaurada do bfcache (botão "voltar").
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+          var existing = document.getElementById('inkx-effect-overlay');
+          if (existing) removeOverlay(existing);
+        }
+      });
+
+      function fadeIn(el) {
+        // Duas RAF garantem que o navegador registre a opacidade inicial (0)
+        // antes de aplicar o valor final, permitindo a transição do CSS.
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            el.style.opacity = el.dataset.targetOpacity;
+          });
+        });
+      }
+
+      function fadeIn(el) {
+        // Duas RAF garantem que o navegador registre a opacidade inicial (0)
+        // antes de aplicar o valor final, permitindo a transição do CSS.
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            el.style.opacity = el.dataset.targetOpacity;
+          });
+        });
+      }
+
+      function runInkxSignatureEffect() {
+        var reduced = prefersReducedMotion();
+
+        // 2. Bloqueia rolagem/interação com a página apenas durante a animação.
+        lockScroll();
+
+        // 2. Cria a camada fixa cobrindo 100vw x 100vh, acima de todo o conteúdo,
+        //    sem alterar o layout original da página.
+        var overlay = document.createElement('div');
+        overlay.id = 'inkx-effect-overlay';
+        overlay.style.setProperty('--inkx-fade', (reduced ? '0s' : (INKX_DURACAO_FADE_ENTRADA / 1000) + 's'));
+        overlay.style.setProperty('--inkx-black-fade', (reduced ? '0s' : (INKX_DURACAO_FADE_PRETO / 1000) + 's'));
+
+        // 3. Camada tela_vidro.webp (exibida imediatamente).
+        var glass = document.createElement('img');
+        glass.className = 'inkx-effect-layer inkx-effect-glass';
+        glass.src = 'https://inkx.com.br/assets/tela_vidro.webp';
+        glass.alt = '';
+        glass.setAttribute('aria-hidden', 'true');
+        glass.dataset.targetOpacity = String(INKX_OPACIDADE_VIDRO);
+        overlay.appendChild(glass);
+
+        // 4. Camada tela_lcd.webp (sobreposta ~80-150ms depois).
+        var lcd = document.createElement('img');
+        lcd.className = 'inkx-effect-layer inkx-effect-lcd';
+        lcd.src = 'https://inkx.com.br/assets/tela_lcd.webp';
+        lcd.alt = '';
+        lcd.setAttribute('aria-hidden', 'true');
+        lcd.dataset.targetOpacity = String(INKX_OPACIDADE_LCD);
+        overlay.appendChild(lcd);
+
+        // 7/8. Tela preta com logo e mensagem final.
+        var black = document.createElement('div');
+        black.className = 'inkx-effect-black';
+
+        var logo = document.createElement('img');
+        logo.className = 'inkx-effect-logo';
+        logo.src = 'https://inkx.com.br/assets/logo.png';
+        logo.alt = 'INKX';
+        black.appendChild(logo);
+
+        var title = document.createElement('div');
+        title.className = 'inkx-effect-title';
+        title.textContent = 'QUEBRANDO A CONCORRÊNCIA';
+        black.appendChild(title);
+
+        var subtitle = document.createElement('div');
+        subtitle.className = 'inkx-effect-subtitle';
+        subtitle.textContent = 'A concorrência vai ficar com a mesma cara que vc estava agora pouco.';
+        black.appendChild(subtitle);
+
+        overlay.appendChild(black);
+        document.body.appendChild(overlay);
+
+        var delayLcd = reduced ? 0 : INKX_DELAY_TELA_LCD;
+        var duracaoTelas = reduced ? 400 : INKX_DURACAO_TELAS_QUEBRADAS;
+        var duracaoMensagem = reduced ? 500 : INKX_DURACAO_MENSAGEM;
+
+        // 3. Exibe tela_vidro.webp imediatamente.
+        fadeIn(glass);
+
+        // 4. Sobrepõe tela_lcd.webp após o atraso configurado.
+        setTimeout(function () {
+          fadeIn(lcd);
+
+          // 5/6. Após as telas ficarem visíveis juntas por ~2s, transição para preto.
+          setTimeout(function () {
+            black.style.opacity = '1';
+
+            // 9. Mantém a composição por uma breve pausa e redireciona.
+            setTimeout(function () {
+            window.location.href = originalHref;
+            }, duracaoMensagem);
+          }, duracaoTelas);
+        }, delayLcd);
+      }
+
+      footerLink.addEventListener('click', function (e) {
+        // Depois de registrado, novos toques funcionam normalmente (sem repetir a animação).
+        if (effectAlreadyPlayed()) return;
+
+        // Evita qualquer possibilidade de loop ou múltiplos disparos pelo mesmo toque.
+        if (isRunning) {
+          e.preventDefault();
+          return;
+        }
+
+        // No primeiro toque: impede temporariamente o comportamento padrão do link.
+        e.preventDefault();
+        isRunning = true;
+        markEffectAsPlayed();
+        runInkxSignatureEffect();
+      });
+    })();
+  </script>
+</body>
+</html>
